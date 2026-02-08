@@ -72,6 +72,18 @@ export async function initGeminiClient(): Promise<void> {
     imageModelName = process.env.GEMINI_IMAGE_MODEL || 'gemini-3-pro-image-preview'
     videoModelName = process.env.GEMINI_VIDEO_MODEL || 'veo-2.0-generate-001'
 
+    // Check if running in test mode - skip API connection test
+    const isTestMode = process.env.MCP_TEST_MODE === 'true';
+
+    if (isTestMode) {
+      logger.info('Running in test mode - skipping API connection test');
+      logger.info(`Pro model: ${proModelName}`);
+      logger.info(`Flash model: ${flashModelName}`);
+      logger.info(`Image model: ${imageModelName}`);
+      logger.info(`Video model: ${videoModelName}`);
+      return;
+    }
+
     // Set up output directory for generated files (platform-appropriate location)
     outputDir = ensureOutputDir()
     logger.info(`Output directory: ${outputDir}`)

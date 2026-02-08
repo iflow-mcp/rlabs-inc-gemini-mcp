@@ -1,13 +1,12 @@
 {
-  "name": "@rlabs-inc/gemini-mcp",
+  "name": "@iflow-mcp/rlabs-inc-gemini-mcp",
   "version": "0.8.1",
   "mcpName": "io.github.RLabs-Inc/gemini-mcp",
   "description": "MCP server for Gemini 3 integration with Claude Code - 30+ AI tools including image/video generation, deep research, code execution, and beautiful CLI",
   "main": "dist/index.js",
   "type": "module",
   "bin": {
-    "gemini-mcp": "dist/index.js",
-    "gcli": "dist/index.js"
+    "iflow-mcp_rlabs-inc-gemini-mcp": "dist/index.js"
   },
   "repository": {
     "type": "git",
